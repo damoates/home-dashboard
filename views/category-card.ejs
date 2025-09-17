@@ -1,0 +1,12 @@
+<div class="bg-card text-light rounded-md p-5 mb-2">
+    <h1 class="font-bold text-3xl mb-3"><%= category %></h1>
+    <ul>
+    <% sites.forEach((site) => { %>
+        <% if (site.hasicon) { %>
+            <li class="flex flex-row gap-2"><img class="w-[24px] h-[24px]" src="<%= process.env.APP_PREFIX %>home/icon/<%= site.id %>"><a href="<%= site.url %>" target="_blank"><%= site.name %></a></li>
+        <% } else { %>
+            <li class="flex flex-row gap-2"><img class="w-[24px] h-[24px]" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><a href="<%= site.url %>" target="_blank"><%= site.name %></a></li>
+        <% } %>
+    <% }) %>
+    </ul>
+</div>

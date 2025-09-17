@@ -1,0 +1,37 @@
+<div id="modal"
+     class="fixed top-0 bottom-0 left-0 right-0 flex items-center justify-center">
+    <div class="fixed top-0 bottom-0 left-0 right-0 bg-black opacity-50 -z-1"
+         onclick="document.getElementById('modal').remove();"></div>
+	<div class="bg-card text-light opacity-100 rounded-md p-5 mb-2 z-100">
+		<h1 class="font-bold text-3xl mb-3">Upload Icon</h1>
+        <form class="flex flex-col gap-3">
+            <div class="flex flex-col gap-2">
+                <span>Select file to upload:</span>
+                <input name="icon"
+                    type="file"
+                    class="bg-dark rounded-md file:bg-highlight file:text-dark file:mr-4 file:py-2 file:px-4">
+            </div>
+            <div class="flex flex-row gap-2">
+                <span>Select file type:</span>
+                <select class="bg-dark" name="icontype">
+                    <option class="bg-dark">image/png</option>
+                    <option class="bg-dark">image/gif</option>
+                    <option class="bg-dark">image/jpeg</option>
+                    <option class="bg-dark">image/svg+xml</option>
+                </select>
+            </div>
+            <div class="flex flex-row gap-2 mt-4">
+                <button class="bg-highlight text-dark rounded-md text-center w-1/5"
+                hx-post="<%= process.env.APP_PREFIX %>admin/sites/<%= site %>/icon"
+                hx-encoding="multipart/form-data"
+                hx-target="#modal">
+                Save
+                </button>
+                <button class="bg-red-950 text-light rounded-md text-center w-1/5"
+                        onclick="document.getElementById('modal').remove();">
+                Cancel
+                </button>
+            </div>
+        </form>
+	</div>
+</div>

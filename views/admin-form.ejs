@@ -1,0 +1,17 @@
+<tr hx-trigger='cancel' class='editing' hx-get="<%= process.env.APP_PREFIX %>admin/admins/<%= (typeof admin.id !== 'undefined') ? admin.id : 'x' %>">
+  <td class="border border-card bg-dark"><%= (typeof admin.id !== 'undefined') ? admin.id : 'x' %></td>
+  <td class="border border-card bg-card"><input name='name' class="w-full" value='<%= (typeof admin.name !== 'undefined') ? admin.name : '' %>' autofocus></td>
+  <td class="border border-card bg-dark flex items-center justify-center gap-2">
+    <button class="bg-highlight text-dark rounded-md text-center w-1/4"
+            hx-get="<%- process.env.APP_PREFIX %>admin/admins/<%= (typeof admin.id !== 'undefined') ? admin.id : 'x' %>"
+            hx-trigger="click, cancel">
+      Cancel
+    </button>
+    <button class="bg-highlight text-dark rounded-md text-center w-1/4"
+            hx-post="<%- process.env.APP_PREFIX %>admin/admins/"
+            hx-include="closest tr"
+            hx-vals='{"id": "<%= (typeof admin.id !== "undefined") ? admin.id : "x" %>"}'>
+      Save
+    </button>
+  </td>
+</tr>

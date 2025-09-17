@@ -1,0 +1,33 @@
+<table id="sitelist" class="border-collapse table-fixed border border-card w-full min-w-xl">
+  <thead>
+    <tr class="bg-card">
+      <th class="w-[60px]">ID</th>
+      <th class="w-[300px]">Name</th>
+      <th class="w-[220px]">Category</th>
+      <th>URL</th>
+      <th>Feed URL</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody hx-target="closest tr" hx-swap="outerHTML">
+    <% sites.forEach((site) => { %>
+        <%- include('site-view', {site: site}) %>
+    <% }) %>
+  </tbody>
+</table>
+<button class="bg-highlight text-dark rounded-md text-center w-1/8 min-w-[130px]"
+    hx-target="#sitelist tbody"
+    hx-swap="beforeend"
+    hx-trigger="new"
+    hx-get="<%- process.env.APP_PREFIX %>admin/sites/x/edit"
+    onClick="let editing = document.querySelector('.editing')
+                        if(editing) {
+                            if (confirm('You are already editing a row!  Do you want to cancel that edit and continue?') == true) {
+                                htmx.trigger(editing, 'cancel')
+                                htmx.trigger(this, 'new')
+                            }
+                        } else {
+                            htmx.trigger(this, 'new')
+                        }">
+    Add Site
+</button>

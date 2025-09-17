@@ -1,0 +1,36 @@
+<script>
+  SetActive(2);
+  SetTitle('Performance');
+</script>
+<div id="performance" class="bg-dark p-5 rounded-md text-light flex flex-col">
+    <div id="server-list" class="flex flex-row h-30 w-full gap-2">
+        <% i=0; %>
+        <% servers.forEach((server) => { %>
+            <button class="h-10 w-30 bg-card rounded-md text-center font-bold"
+                    hx-target="#stats"
+                    hx-swap="innerHTML"
+                    hx-get="<%- process.env.APP_PREFIX + 'performance/stats/' +  server %>"
+                    hx-on::after-request="SetActiveServer(<%- i %>);"
+                    <% if (i==0) { %>
+                         hx-trigger="click, load"
+                    <% } else { %>
+                        hx-trigger="click"
+                    <% } %>
+                    ><%- server %>
+            </button>
+            <% i++ %>
+        <% }) %>    
+    </div>
+    <div id="stats" class="w-full h-full"></div>
+</div>
+<script>
+    function SetActiveServer(active) {
+        let list = document.getElementById('server-list');
+        let serverButtons = list.querySelectorAll('button');
+        serverButtons.forEach(item => {
+            item.classList.remove('bg-highlight', 'text-dark');
+        });
+        serverButtons[active].classList.add('bg-highlight', 'text-dark');
+    }
+    SetActiveServer(0);
+</script>

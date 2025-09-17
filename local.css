@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+    --color-dark: #232323;
+    --color-card: #353535;
+    --color-light: #DDDDDD;
+    --color-highlight: #58e6ff;
+    --color-success: #162d0e;
+    --color-failure: #621a1a;
+}
+
+/* width */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+    background: #232323;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+    background: #353535;
+    border-radius: 5px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}

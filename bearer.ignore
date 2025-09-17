@@ -1,0 +1,14 @@
+{
+  "5efcdb4dd696f0b1da47ed749fd954c2_0": {
+    "author": "Dan Moates",
+    "comment": "Site doesn't run on https, so this can't be set properly.",
+    "false_positive": false,
+    "ignored_at": "2025-09-04T18:47:13Z"
+  },
+  "c4c41fb2de5628f9afeb42399a2c8ab6_0": {
+    "author": "Dan Moates",
+    "comment": "Setting all cookie attributes necessary, so I have no idea why it is calling it a default cookie config.",
+    "false_positive": true,
+    "ignored_at": "2025-09-04T18:51:23Z"
+  }
+}

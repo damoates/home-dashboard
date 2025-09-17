@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="<%- process.env.APP_PREFIX + 'static/styles.css' %>">
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.6/dist/htmx.min.js"></script>
+    <title>Dashboard</title>
+</head>
+<body class="bg-dark flex flex-row h-screen w-screen">
+    <nav id="nav" class="bg-card w-full md:max-w-xs text-light text-center">
+        <ul class="list-reset flex flex-col text-center mt-5 text-3xl gap-3">
+            <li class="flex-1">
+                <a href="<%- process.env.APP_PREFIX + 'home' %>" hx-get="<%- process.env.APP_PREFIX + 'home' %>" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true" hx-on::after-request="CreateCalendar(); CreateWeatherWidget(); SetActive(0); SetTitle('Home');">Home</a>
+            </li>
+            <li class="flex-1">
+                <a href="<%- process.env.APP_PREFIX + 'news' %>" hx-get="<%- process.env.APP_PREFIX + 'news' %>" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true" hx-on::after-request="SetActive(1); SetTitle('News');">News</a>
+            </li>
+            <li class="flex-1">
+                <a href="<%- process.env.APP_PREFIX + 'performance' %>" hx-get="<%- process.env.APP_PREFIX + 'performance' %>" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true" hx-on::after-request="SetActive(2); SetTitle('Performance');">Performance</a>
+            </li>
+            <li class="flex-1">
+                <a href="<%- process.env.APP_PREFIX + 'projects' %>" hx-get="<%- process.env.APP_PREFIX + 'projects' %>" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true" hx-on::after-request="SetActive(3); SetTitle('Projects');">Projects</a>
+            </li>
+            <li class="flex-1">
+                <a href="<%- process.env.APP_PREFIX + 'admin' %>" hx-get="<%- process.env.APP_PREFIX + 'admin' %>" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true" hx-on::after-request="SetActive(4); SetTitle('Admin');">Admin</a>
+            </li>
+        </ul>
+      </nav>
+      <script>
+        function SetTitle(title) {
+          document.title = 'Dashboard - ' + title;
+        }
+
+        function SetActive(active) {
+          let nav = document.getElementById('nav');
+          let navItems = nav.querySelectorAll('li');
+          navItems.forEach(item => {
+            item.classList.remove('bg-highlight', 'text-dark', 'rounded-xl');
+          });
+          navItems[active].classList.add('bg-highlight', 'text-dark', 'rounded-xl');
+        }
+
+        document.addEventListener('htmx:responseError', function(evt) {
+          alert(evt.detail.xhr.responseText);
+        });
+      </script>
+      <div id="main-content" class="w-full">
+        <% if (content == 'home') { %>
+          <%- include('home', {sites: (typeof sites !== 'undefined') ? sites : [] }) %>
+        <% } else if (content == 'news') { %>
+          <%- include('news', {articles: (typeof articles !== 'undefined') ? articles : [] }) %>
+        <% } else if (content == 'performance') { %>
+          <%- include('performance', {servers: (typeof servers !== 'undefined') ? servers : [] }) %>
+        <% } else if (content == 'projects') { %>
+          <%- include('projects', {status: (typeof status !== 'undefined') ? status : [] }) %>
+        <% } else if (content == 'login') { %>
+          <%- include('login', {}) %>
+        <% } else if (content == 'admin') { %>
+          <%- include('admin', {user: (typeof user !== 'undefined') ? user : [] }) %>
+        <% } %>
+      </div>
+</body>
+</html>

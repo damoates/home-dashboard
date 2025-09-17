@@ -1,0 +1,26 @@
+<tr hx-trigger='cancel' class='editing' hx-get="<%=process.env.APP_PREFIX %>admin/sites/<%= (typeof site.id !== 'undefined') ? site.id : 'x' %>">
+  <td class="border border-card bg-dark"><%= (typeof site.id !== 'undefined') ? site.id : 'x' %></td>
+  <td class="border border-card bg-card"><input name='name' class="w-full" value='<%= (typeof site.name !== 'undefined') ? site.name : '' %>' autofocus></td>
+  <td class="border border-card bg-card">
+    <select name='categoryid' class="w-full">
+        <% categories.forEach((cat) => { %>
+            <option class="bg-dark" value="<%= cat.id %>" <%= (cat.id == site.categoryid) ? 'selected' : '' %>><%= cat.name %></option>
+        <% }) %>
+    </select>
+  </td>
+  <td class="border border-card bg-card"><input name='url' class="w-full" value='<%= (typeof site.url !== 'undefined') ? site.url : '' %>'></td>
+  <td class="border border-card bg-card"><input name='feedurl' class="w-full" value='<%= (typeof site.feedurl !== 'undefined') ? site.feedurl : '' %>'></td>
+  <td class="border border-card bg-dark flex items-center justify-center gap-2">
+    <button class="bg-highlight text-dark rounded-md text-center w-1/4"
+            hx-get="<%- process.env.APP_PREFIX %>admin/sites/<%= (typeof site.id !== 'undefined') ? site.id : 'x' %>"
+            hx-trigger="click, cancel">
+      Cancel
+    </button>
+    <button class="bg-highlight text-dark rounded-md text-center w-1/4"
+            hx-post="<%= process.env.APP_PREFIX %>admin/sites/"
+            hx-include="closest tr"
+            hx-vals='{"id": "<%= (typeof site.id !== "undefined") ? site.id : "x" %>"}'>
+      Save
+    </button>
+  </td>
+</tr>

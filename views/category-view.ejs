@@ -1,0 +1,28 @@
+<tr>
+    <td class="border border-card bg-dark"><%= category.id %></td>
+    <td class="border border-card bg-dark"><%= category.name %></td>
+    <td class="border border-card bg-dark flex items-center justify-center gap-2">
+        <button class="bg-highlight text-dark rounded-md text-center w-1/4"
+            hx-get="<%- process.env.APP_PREFIX %>admin/categories/<%= category.id %>/edit"
+            hx-trigger="edit"
+            onClick="let editing = document.querySelector('.editing')
+                        if(editing) {
+                            if (confirm('You are already editing a row!  Do you want to cancel that edit and continue?') == true) {
+                                htmx.trigger(editing, 'cancel')
+                                htmx.trigger(this, 'edit')
+                            }
+                        } else {
+                            htmx.trigger(this, 'edit')
+                        }">
+        Edit
+        </button>
+        <button class="bg-red-950 text-light rounded-md text-center w-1/4"
+            hx-delete="<%- process.env.APP_PREFIX %>admin/categories/<%= category.id %>"
+            hx-trigger="del"
+            onClick="if (confirm('Are you sure you want to delete Category <%= category.id %>?') == true) {
+                htmx.trigger(this, 'del')
+            }">
+        Delete
+        </button>
+    </td>
+</tr>

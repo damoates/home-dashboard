@@ -1,0 +1,44 @@
+<script>
+  SetActive(4);
+  SetTitle('Admin');
+</script>
+<div id="admin" class="bg-dark p-5 rounded-md text-light flex flex-col">
+    <div id="list-selector" class="flex flex-row h-30 w-full gap-2">
+      <button class="h-10 w-30 bg-card rounded-md text-center font-bold"
+              hx-target="#list"
+              hx-swap="innerHTML"
+              hx-get="<%- process.env.APP_PREFIX + 'admin/categories' %>"
+              hx-on::after-request="SetActiveList(0);"
+              hx-trigger="click, load">
+              Categories
+      </button>
+      <button class="h-10 w-30 bg-card rounded-md text-center font-bold"
+              hx-target="#list"
+              hx-swap="innerHTML"
+              hx-get="<%- process.env.APP_PREFIX + 'admin/sites' %>"
+              hx-on::after-request="SetActiveList(1);"
+              hx-trigger="click">
+              Sites
+      </button>
+      <button class="h-10 w-30 bg-card rounded-md text-center font-bold"
+              hx-target="#list"
+              hx-swap="innerHTML"
+              hx-get="<%- process.env.APP_PREFIX + 'admin/admins' %>"
+              hx-on::after-request="SetActiveList(2);"
+              hx-trigger="click">
+              Admins
+      </button>
+    </div>
+    <div id="list" class="w-full h-full"></div>
+</div>
+<script>
+    function SetActiveList(active) {
+        let list = document.getElementById('list-selector');
+        let serverButtons = list.querySelectorAll('button');
+        serverButtons.forEach(item => {
+            item.classList.remove('bg-highlight', 'text-dark');
+        });
+        serverButtons[active].classList.add('bg-highlight', 'text-dark');
+    }
+    SetActiveList(0);
+</script>

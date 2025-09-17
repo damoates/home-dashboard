@@ -1,0 +1,17 @@
+<tr hx-trigger='cancel' class='editing' hx-get="<%= process.env.APP_PREFIX %>admin/categories/<%= (typeof category.id !== 'undefined') ? category.id : 'x' %>">
+  <td class="border border-card bg-dark"><%= (typeof category.id !== 'undefined') ? category.id : 'x' %></td>
+  <td class="border border-card bg-card"><input name='name' class="w-full" value='<%= (typeof category.name !== 'undefined') ? category.name : '' %>' autofocus></td>
+  <td class="border border-card bg-dark flex items-center justify-center gap-2">
+    <button class="bg-highlight text-dark rounded-md text-center w-1/4"
+            hx-get="<%- process.env.APP_PREFIX %>admin/categories/<%= (typeof category.id !== 'undefined') ? category.id : 'x' %>"
+            hx-trigger="click, cancel">
+      Cancel
+    </button>
+    <button class="bg-highlight text-dark rounded-md text-center w-1/4"
+            hx-post="<%- process.env.APP_PREFIX %>admin/categories/"
+            hx-include="closest tr"
+            hx-vals='{"id": "<%= (typeof category.id !== "undefined") ? category.id : "x" %>"}'>
+      Save
+    </button>
+  </td>
+</tr>
